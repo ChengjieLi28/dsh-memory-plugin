@@ -1,0 +1,41 @@
+{
+  "format": 1,
+  "title": {
+    "en": "Memory for DeepSeek Harness",
+    "zh": "DeepSeek Harness 记忆"
+  },
+  "description": {
+    "en": "Durable user memories for DeepSeek Harness: view and edit them in Settings, and every conversation applies them automatically.",
+    "zh": "DeepSeek Harness 的长期记忆：在设置里查看与编辑，每个会话自动生效。"
+  },
+  "plugins": [
+    {
+      "name": "dsh-memory-plugin",
+      "title": {
+        "en": "Memory",
+        "zh": "记忆"
+      },
+      "description": {
+        "en": "View and edit the durable memories every session starts with. Open Settings from the sidebar and choose Memory to add, edit, pause, or delete a memory. Enabled memories are injected into the system prompt of every conversation, and a change applies from the next model step. Ask the agent to remember something and it saves it here through its memory tool. Memories are stored in memory.json in the DSH home directory and are shared by every workspace; they are sent to the model as part of the system prompt, so never store secrets.",
+        "zh": "查看并编辑每个会话都会携带的长期记忆。从侧栏打开“设置”，选择“记忆”，即可新增、编辑、暂停或删除记忆。启用的记忆会加入每个会话的系统提示词，修改从下一个模型步骤起生效。让智能体“记住”某事时，它也会通过 memory 工具保存到这里。记忆保存在 DSH 主目录下的 memory.json，所有工作区共用；它们会作为系统提示词发送给模型，请勿写入密钥等机密信息。"
+      },
+      "icon": "icon.svg",
+      "author": "Chengjie Li",
+      "homepage": "https://github.com/ChengjieLi28/dsh-memory-plugin#readme",
+      "repository": {
+        "url": "https://github.com/ChengjieLi28/dsh-memory-plugin"
+      },
+      "versions": [
+        {
+          "version": "0.2.3",
+          "publishTimestamp": 1796571228,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/ChengjieLi28/dsh-memory-plugin",
+            "commit": "e8fb6450fc659137087a8bb75ac0067be5491b43"
+          }
+        }
+      ]
+    }
+  ]
+}
