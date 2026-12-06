@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="300" viewBox="0 0 640 300">
+  <rect width="640" height="300" rx="20" fill="#f4f6fb" />
+
+  <!-- Settings panel -->
+  <rect x="36" y="30" width="568" height="240" rx="18" fill="#ffffff" stroke="#dfe5f0" stroke-width="2" />
+
+  <!-- Navigation rail: the Memory entry is selected -->
+  <rect x="36" y="30" width="150" height="240" rx="18" fill="#f8f9fc" />
+  <rect x="58" y="58" width="84" height="8" rx="4" fill="#c9d2e3" />
+  <rect x="58" y="92" width="96" height="26" rx="8" fill="#eef2fb" />
+  <rect x="70" y="101" width="64" height="8" rx="4" fill="#b9c3d8" />
+  <rect x="58" y="128" width="96" height="26" rx="8" fill="#e7efff" stroke="#4A65E8" stroke-width="2" />
+  <rect x="70" y="137" width="64" height="8" rx="4" fill="#4A65E8" />
+
+  <!-- Content header -->
+  <rect x="214" y="58" width="120" height="12" rx="6" fill="#2b3448" />
+  <rect x="214" y="82" width="300" height="8" rx="4" fill="#dde3ee" />
+
+  <!-- First memory card: enabled -->
+  <rect x="214" y="108" width="352" height="58" rx="12" fill="#ffffff" stroke="#d3dbea" stroke-width="2" />
+  <rect x="230" y="120" width="120" height="9" rx="4.5" fill="#4A65E8" />
+  <rect x="230" y="138" width="250" height="7" rx="3.5" fill="#c9d2e3" />
+  <rect x="230" y="151" width="196" height="7" rx="3.5" fill="#dde3ee" />
+  <rect x="510" y="124" width="34" height="20" rx="10" fill="#4A65E8" />
+  <circle cx="534" cy="134" r="7" fill="#ffffff" />
+
+  <!-- Second memory card: paused -->
+  <rect x="214" y="178" width="352" height="58" rx="12" fill="#ffffff" stroke="#d3dbea" stroke-width="2" />
+  <rect x="230" y="190" width="150" height="9" rx="4.5" fill="#8b96ab" />
+  <rect x="230" y="208" width="230" height="7" rx="3.5" fill="#c9d2e3" />
+  <rect x="230" y="221" width="170" height="7" rx="3.5" fill="#dde3ee" />
+  <rect x="510" y="194" width="34" height="20" rx="10" fill="#d7dee9" />
+  <circle cx="520" cy="204" r="7" fill="#ffffff" />
+
+  <!-- Storage footer -->
+  <rect x="214" y="250" width="180" height="6" rx="3" fill="#dfe5f0" />
+</svg>

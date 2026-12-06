@@ -1,0 +1,83 @@
+{
+  "name": "dsh-memory-plugin",
+  "version": "0.2.3",
+  "description": "Durable user memories for DeepSeek Harness: view and edit them in Settings, and every conversation applies them automatically.",
+  "keywords": [
+    "dsh-plugin",
+    "dsh-bundle",
+    "deepseek-harness",
+    "dsh",
+    "memory",
+    "memories",
+    "settings",
+    "agent",
+    "context",
+    "preferences"
+  ],
+  "license": "MIT",
+  "author": "Chengjie Li",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ChengjieLi28/dsh-memory-plugin.git"
+  },
+  "homepage": "https://github.com/ChengjieLi28/dsh-memory-plugin#readme",
+  "bugs": {
+    "url": "https://github.com/ChengjieLi28/dsh-memory-plugin/issues"
+  },
+  "type": "module",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale",
+    "icon.svg",
+    "docs",
+    "README.md",
+    "README.en.md",
+    "LICENSE",
+    "CHANGELOG.md",
+    "scripts"
+  ],
+  "engines": {
+    "dsh": ">=0.2.2-rc.1 <0.3.0-0"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/dsh-atomic-write": ">=0.2.2-rc.1 <0.3.0-0",
+    "@deepseek-ai/dsh-home-paths": ">=0.2.2-rc.1 <0.3.0-0",
+    "@deepseek-ai/dsh-tools": ">=0.2.2-rc.1 <0.3.0-0"
+  },
+  "peerDependenciesMeta": {
+    "@deepseek-ai/dsh-atomic-write": {
+      "optional": true
+    },
+    "@deepseek-ai/dsh-home-paths": {
+      "optional": true
+    },
+    "@deepseek-ai/dsh-tools": {
+      "optional": true
+    }
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-locale"
+      ]
+    }
+  },
+  "scripts": {
+    "check": "node scripts/validate-repo.mjs",
+    "market:index": "node scripts/make-market-index.mjs"
+  }
+}

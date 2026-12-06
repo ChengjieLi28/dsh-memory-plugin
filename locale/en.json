@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Memory",
+    "description": "View and edit the durable memories every session starts with. Open Settings from the sidebar and choose Memory to add, edit, pause, or delete a memory. Enabled memories are injected into the system prompt of every conversation, and a change applies from the next model step. Ask the agent to remember something and it saves it here through its memory tool. Memories are stored in memory.json in the DSH home directory and are shared by every workspace; they are sent to the model as part of the system prompt, so never store secrets."
+  }
+}
