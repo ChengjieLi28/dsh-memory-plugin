@@ -27,8 +27,17 @@
       },
       "versions": [
         {
+          "version": "0.3.0",
+          "publishTimestamp": 1797139518,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/ChengjieLi28/dsh-memory-plugin",
+            "commit": "96ccfa56330f91a66e5f23c82195b90dd9407e2a"
+          }
+        },
+        {
           "version": "0.2.3",
-          "publishTimestamp": 1796571228,
+          "publishTimestamp": 1796571270,
           "source": {
             "type": "git",
             "url": "https://github.com/ChengjieLi28/dsh-memory-plugin",
