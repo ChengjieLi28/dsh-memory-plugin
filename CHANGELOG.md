@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.0 — 2026-12-13
+
+- Support for DSH `0.3.0-rc.1`: the plugin now declares `engines.dsh: ^0.3.0-rc.1` and peer dependencies on the 0.3.0 packages, and was verified against the running 0.3.0-rc.1 Web composition (settings section, locale seat, theme tokens, tool registry, System-prompt sections, and the `/api` exact Fetch route are all unchanged for this plugin).
+- No plugin behavior change: `memory.json` data, prompt injection, the `memory` tool, and the Settings page keep working, so no data migration is needed.
+- The subagent write guard reads the live Session defensively, so it keeps working whether the runtime exposes the Session face on the Agent.
+- 0.2.3 remains the last release for DSH 0.2.x. The market index now records each version's `engines.dsh`, and the generator writes it for every new release.
+
 ## 0.2.3 — 2026-12-06
 
 First public release.

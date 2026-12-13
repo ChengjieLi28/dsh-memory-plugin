@@ -26,7 +26,8 @@ Once saved, the next session that involves such a download reads that preference
 
 ## Requirements
 
-- DeepSeek Harness Desktop or Web. Developed and verified against DSH `0.2.2-rc.5`; requires `dsh` `>=0.2.2-rc.1 <0.3.0-0`.
+- DeepSeek Harness Desktop or Web. Developed and verified against DSH `0.3.0-rc.1`; requires `dsh` `^0.3.0-rc.1`.
+- DSH 0.2.x (such as `0.2.2-rc.5`) should use release 0.2.3; the plugin market index records each version's DSH requirement, so Discover selects a compatible release automatically.
 - The Settings page needs the Web GUI composition (the authenticated `/api` channel). In compositions without a Web carrier the plugin still registers the `memory` tool and the prompt injection.
 
 ## Install
@@ -108,7 +109,7 @@ The `memory` tool has four actions: `list`, `save`, `delete`, and `setEnabled`. 
 node --check index.js
 node --check client.js
 node scripts/validate-repo.mjs
-node scripts/make-market-index.mjs --version 0.2.3 --commit <40-hex-sha> --timestamp <unix-seconds>
+node scripts/make-market-index.mjs --version 0.3.0 --commit <40-hex-sha> --timestamp <unix-seconds>
 ```
 
 Publish like the sibling plugin: with `package.json` matching the tag, push a `v*` tag. The [Release workflow](.github/workflows/release.yml) verifies the tag, runs the checks, packs `dsh-memory-plugin-<version>.tgz` plus `SHA256SUMS.txt`, creates the GitHub Release, then adds the commit-pinned version to [`index.json`](index.json) and asks jsDelivr to purge its cache. No npm account is involved.

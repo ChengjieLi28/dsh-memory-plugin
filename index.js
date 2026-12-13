@@ -450,11 +450,13 @@ export async function apply(ctx) {
    * Refuse changes requested by a delegated subagent session. Only the main
    * conversation (or the user in Settings) may rewrite durable memory, so a
    * subagent working on untrusted content cannot persist an instruction.
+   * The live Agent keeps its Session at runtime; read it defensively so a
+   * runtime without that extra face simply allows the call.
    * @param exec - tool execution context; a caller without an agent is not a subagent.
    */
   function assertMainAgent(exec) {
-    const agent = exec.agent
-    if (agent !== undefined && agent.session.header.origin === 'subagent') {
+    const session = exec.agent?.session
+    if (session?.header?.origin === 'subagent') {
       throw new MemoryError('a delegated subagent cannot change the user\'s durable memories; report the change to the calling agent instead')
     }
   }

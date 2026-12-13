@@ -72,10 +72,14 @@ const indexFile = join(root, 'index.json')
 const previous = existsSync(indexFile) ? readJson(indexFile) : undefined
 const previousVersions = Array.isArray(previous?.plugins?.[0]?.versions) ? previous.plugins[0].versions : []
 const versions = previousVersions.filter(candidate => candidate.version !== version)
+const engines = typeof pkg.engines?.dsh === 'string' && pkg.engines.dsh.trim() !== ''
+  ? { dsh: pkg.engines.dsh }
+  : undefined
 versions.push({
   version,
   publishTimestamp: timestamp,
   source: { type: 'git', url: repositoryUrl, commit },
+  ...engines === undefined ? {} : { engines },
 })
 versions.sort((left, right) => compareVersions(left.version, right.version))
 

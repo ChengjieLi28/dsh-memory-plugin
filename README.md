@@ -26,7 +26,8 @@
 
 ## 环境要求
 
-- DeepSeek Harness Desktop 或 Web；Developed and verified against DSH `0.2.2-rc.5`，要求 `dsh` `>=0.2.2-rc.1 <0.3.0-0`。
+- DeepSeek Harness Desktop 或 Web；Developed and verified against DSH `0.3.0-rc.1`，要求 `dsh` `^0.3.0-rc.1`。
+- DSH 0.2.x（如 `0.2.2-rc.5`）请使用 0.2.3 版本；插件市场索引为每个版本记录了对应的 DSH 要求，会自动选择兼容版本。
 - 生产组合（Web GUI + `/api` 通道）启用后，设置页才能读写；无 Web 载体的组合里插件仍会注册 `memory` 工具与提示词注入。
 
 ## 安装
@@ -108,7 +109,7 @@ GUI：**插件 → 添加插件**，输入本仓库的绝对目录路径（例�
 node --check index.js
 node --check client.js
 node scripts/validate-repo.mjs
-node scripts/make-market-index.mjs --version 0.2.3 --commit <40-hex-sha> --timestamp <unix-seconds>
+node scripts/make-market-index.mjs --version 0.3.0 --commit <40-hex-sha> --timestamp <unix-seconds>
 ```
 
 发布流程与参考插件一致：`package.json` 版本号与 tag 一致后推送 `v*` tag，[Release workflow](.github/workflows/release.yml) 会校验 tag、运行检查、打包 `dsh-memory-plugin-<version>.tgz` 与 `SHA256SUMS.txt`、创建 GitHub Release，然后把固定到该 commit 的版本写进 [`index.json`](index.json) 并请求刷新 jsDelivr 缓存。不需要 npm 账号。

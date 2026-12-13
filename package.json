@@ -1,6 +1,6 @@
 {
   "name": "dsh-memory-plugin",
-  "version": "0.2.3",
+  "version": "0.3.0",
   "description": "Durable user memories for DeepSeek Harness: view and edit them in Settings, and every conversation applies them automatically.",
   "keywords": [
     "dsh-plugin",
@@ -47,12 +47,12 @@
     "scripts"
   ],
   "engines": {
-    "dsh": ">=0.2.2-rc.1 <0.3.0-0"
+    "dsh": "^0.3.0-rc.1"
   },
   "peerDependencies": {
-    "@deepseek-ai/dsh-atomic-write": ">=0.2.2-rc.1 <0.3.0-0",
-    "@deepseek-ai/dsh-home-paths": ">=0.2.2-rc.1 <0.3.0-0",
-    "@deepseek-ai/dsh-tools": ">=0.2.2-rc.1 <0.3.0-0"
+    "@deepseek-ai/dsh-atomic-write": "^0.3.0-rc.1",
+    "@deepseek-ai/dsh-home-paths": "^0.3.0-rc.1",
+    "@deepseek-ai/dsh-tools": "^0.3.0-rc.1"
   },
   "peerDependenciesMeta": {
     "@deepseek-ai/dsh-atomic-write": {
