@@ -10,7 +10,10 @@
  *   node scripts/make-market-index.mjs --version 0.2.3 --commit <40-hex-sha> [--timestamp <unix-seconds>]
  *
  * Defaults: `--version` from package.json, `--commit` from `git rev-parse HEAD`,
- * `--timestamp` from the current time. The file is written to `index.json` beside
+ * `--timestamp` from the current time, `--engines` from `package.json`'s
+ * `engines.dsh`. The release workflow passes `--engines` explicitly because it
+ * regenerates the index from `main`, whose `package.json` still names the
+ * previously released version. The file is written to `index.json` beside
  * package.json and merged with any versions already listed there.
  */
 import { execFileSync } from 'node:child_process'
@@ -62,6 +65,7 @@ const zh = readJson(join(root, 'locale', 'zh.json'))
 const version = option('version', pkg.version)
 const commit = option('commit', execFileSync('git', ['rev-parse', 'HEAD'], { cwd: root, encoding: 'utf8' }).trim())
 const timestamp = Number(option('timestamp', String(Math.floor(Date.now() / 1000))))
+const engines = option('engines', typeof pkg.engines?.dsh === 'string' ? pkg.engines.dsh : '')
 
 if (!/^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/.test(version)) throw new Error(`invalid version ${version}`)
 if (!/^[0-9a-f]{40}$/.test(commit)) throw new Error(`commit must be a 40-character lowercase hex SHA, got ${commit}`)
@@ -72,14 +76,12 @@ const indexFile = join(root, 'index.json')
 const previous = existsSync(indexFile) ? readJson(indexFile) : undefined
 const previousVersions = Array.isArray(previous?.plugins?.[0]?.versions) ? previous.plugins[0].versions : []
 const versions = previousVersions.filter(candidate => candidate.version !== version)
-const engines = typeof pkg.engines?.dsh === 'string' && pkg.engines.dsh.trim() !== ''
-  ? { dsh: pkg.engines.dsh }
-  : undefined
+const enginesRange = engines.trim()
 versions.push({
   version,
   publishTimestamp: timestamp,
   source: { type: 'git', url: repositoryUrl, commit },
-  ...engines === undefined ? {} : { engines },
+  ...enginesRange === '' ? {} : { engines: { dsh: enginesRange } },
 })
 versions.sort((left, right) => compareVersions(left.version, right.version))
 

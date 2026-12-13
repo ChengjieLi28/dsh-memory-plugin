@@ -85,11 +85,15 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
+          # Read the released tree's requirement before switching to main: main still
+          # carries the previous release's package.json, so the index would otherwise
+          # record the wrong engines.dsh for the new version.
+          engines="$(node -p 'require("./package.json").engines?.dsh ?? ""')"
           git config --global user.name "github-actions[bot]"
           git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git fetch --depth=1 origin main
           git checkout -f -B main FETCH_HEAD
-          node scripts/make-market-index.mjs --version "$VERSION" --commit "$GITHUB_SHA" --timestamp "$(date +%s)"
+          node scripts/make-market-index.mjs --version "$VERSION" --commit "$GITHUB_SHA" --timestamp "$(date +%s)" --engines "$engines"
           if git diff --quiet -- index.json; then
             echo "index.json already lists v${VERSION}"
           else

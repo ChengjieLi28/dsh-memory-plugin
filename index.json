@@ -33,6 +33,9 @@
             "type": "git",
             "url": "https://github.com/ChengjieLi28/dsh-memory-plugin",
             "commit": "96ccfa56330f91a66e5f23c82195b90dd9407e2a"
+          },
+          "engines": {
+            "dsh": "^0.3.0-rc.1"
           }
         },
         {
