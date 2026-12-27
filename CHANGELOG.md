@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.4.0 — 2026-12-27
+
+- Support for DSH `0.4.0-rc.1`: the plugin now declares `engines.dsh: ^0.4.0-rc.1` and peer dependencies on the 0.4.0 packages.
+- Reviewed the 0.3.0-rc.1 → 0.4.0-rc.1 upgrade guides and the running runtime: no guide item reaches this plugin's surfaces. Verified on the live 0.4.0-rc.1 Web composition: `ctx.systemPrompt.section()`, `ctx.tools.register()`/`defineTool()`, the owner-only `/api/memory` exact Fetch route, `settings.section`/`settings.section.icon` with the locale `t` seat, the client module loader registration format, and every theme token used by the page are unchanged, so the plugin code needed no migration.
+- No plugin behavior change: `memory.json` data, prompt injection, the `memory` tool, and the Settings page keep working; no data migration is needed.
+- 0.3.0 remains the last release for DSH 0.3.x; the market index lists each version's `engines.dsh`, and this release's entry carries `^0.4.0-rc.1` automatically.
+
 ## 0.3.0 — 2026-12-13
 
 - Support for DSH `0.3.0-rc.1`: the plugin now declares `engines.dsh: ^0.3.0-rc.1` and peer dependencies on the 0.3.0 packages, and was verified against the running 0.3.0-rc.1 Web composition (settings section, locale seat, theme tokens, tool registry, System-prompt sections, and the `/api` exact Fetch route are all unchanged for this plugin).
